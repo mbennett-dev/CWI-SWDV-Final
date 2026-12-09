@@ -1,1 +1,1 @@
-Javalin web server that connects to a database and uses JTE templates and static HTML files.
+Javalin web server for online orders.
