@@ -9,6 +9,7 @@ registrations return an HTML error with a link back to the registration form.
 Authentication uses Javalin's CookieStore, like the bank example, to store the
 user ID and role. No HTTP sessions are used. Invalid credentials and logout
 clear the cookie.
+Failed logins return a styled error page with a link back to login.
 
 **Security warning:** CookieStore values are not signed. A user can alter the
 user ID or role, bypassing role and ownership checks. This implementation is
