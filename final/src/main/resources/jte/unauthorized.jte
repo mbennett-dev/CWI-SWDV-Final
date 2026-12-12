@@ -9,7 +9,7 @@
 <body>
     <main class="login-panel login-failed">
         <h1>Login Failed</h1>
-        <p>The username or password was incorrect.</p>
+        <p>Please check your username/password and try again.</p>
         <a href="/login.html">Return to login</a>
     </main>
 </body>

@@ -9,7 +9,7 @@
 <body>
     <main class="panel">
         <h1>Account</h1>
-        <p>Welcome to your account.</p>
+        <h2>Welcome to your account.</h2>
         <a href="/orders">View your orders</a>
         <form action="/logout" method="POST">
             <button type="submit">Log out</button>

@@ -2,7 +2,6 @@ package cwi.edu;
 
 import cwi.edu.data.User;
 import io.javalin.http.Context;
-import io.javalin.http.UnauthorizedResponse;
 
 public class AuthController {
     private final UsersController users;
@@ -15,7 +14,8 @@ public class AuthController {
         User user = users.authenticateUser(ctx.formParam("username"), ctx.formParam("password"));
         if (user == null) {
             clear(ctx);
-            throw new UnauthorizedResponse("Invalid username or password");
+            ctx.status(401).render("jte/unauthorized.jte");
+            return;
         }
         start(ctx, user);
         ctx.redirect("/account");

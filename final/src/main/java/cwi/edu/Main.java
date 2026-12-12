@@ -1,7 +1,6 @@
 package cwi.edu;
 import io.javalin.Javalin;
 import io.javalin.rendering.template.JavalinJte;
-import cwi.edu.data.OrderStore;
 
 public class Main {
     public static void main(String[] args) {
@@ -9,7 +8,7 @@ public class Main {
     }
 
     static Javalin createApp(UsersController usersController) {
-        return createApp(usersController, new OrdersController(new OrderStore()));
+        return createApp(usersController, new OrdersController());
     }
 
     static Javalin createApp(UsersController usersController, OrdersController ordersController) {
