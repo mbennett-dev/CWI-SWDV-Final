@@ -1,0 +1,38 @@
+package cwi.edu;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.net.CookieManager;
+import java.net.CookiePolicy;
+import java.net.http.HttpClient;
+
+import org.junit.jupiter.api.Test;
+
+import cwi.edu.data.User;
+import io.javalin.Javalin;
+import io.javalin.testtools.JavalinTest;
+
+class AuthControllerTest {
+    @Test
+    void checksRoleAndUserIdFromCookieStore() throws Exception {
+        JavalinTest.test(Javalin.create(config -> {
+            config.routes.beforeMatched(AuthController::authorize);
+            config.routes.post("/issue", ctx -> {
+                AuthController.start(ctx, new User(42, "alice", "unused", "", "", "", "CUSTOMER"));
+                ctx.status(204);
+            });
+            config.routes.get("/customer", ctx -> ctx.result("Allowed"), AppRole.CUSTOMER);
+            config.routes.get("/admin", ctx -> ctx.result("Allowed"), AppRole.ADMIN);
+        }), (app, ignored) -> {
+            CookieManager cookies = new CookieManager(null, CookiePolicy.ACCEPT_ALL);
+            HttpClient client = HttpClient.newBuilder().cookieHandler(cookies).build();
+            String origin = "http://localhost:" + app.port();
+            assertEquals(204, OrdersTest.send(client, origin, "POST", "/issue", "").statusCode());
+            assertEquals(200, OrdersTest.send(client, origin, "GET", "/customer", "").statusCode());
+            var denied = OrdersTest.send(client, origin, "GET", "/admin", "");
+            assertEquals(302, denied.statusCode());
+            assertEquals("/unauthorized.html", denied.headers().firstValue("location").orElseThrow());
+            assertEquals(302, OrdersTest.send(client, origin, "GET", "/customer", "").statusCode());
+        });
+    }
+}
