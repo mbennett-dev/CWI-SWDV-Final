@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:7070
+@username = replace-with-test-username
+@password = replace-with-test-password
+@email = replace-with-test-email@example.com
+
+### Register a new test user (creates a record in the configured database)
+POST {{baseUrl}}/register
+Content-Type: application/x-www-form-urlencoded
+
+username={{username}}&password={{password}}&email={{email}}&firstName=Test&lastName=User
+
+### Log in as the test user
+POST {{baseUrl}}/account
+Content-Type: application/x-www-form-urlencoded
+
+username={{username}}&password={{password}}
+
+### View account using the HTTP client's cookie jar after registration or login
+GET {{baseUrl}}/account
+
+### Log out
+POST {{baseUrl}}/logout
