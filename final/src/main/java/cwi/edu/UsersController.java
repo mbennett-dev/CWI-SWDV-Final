@@ -106,9 +106,11 @@ public class UsersController implements CrudHandler {
         ctx.status(status);
         if (form) {
             ctx.contentType("text/html").result("<!DOCTYPE html><html lang=\"en\"><head>"
-                + "<meta charset=\"UTF-8\"><title>Registration failed</title></head><body>"
+                + "<meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+                + "<title>Registration failed</title><link rel=\"stylesheet\" href=\"/styles.css\"></head>"
+                + "<body><main class=\"login-panel login-failed\">"
                 + "<p role=\"alert\">" + error + "</p>"
-                + "<a href=\"/index.html\">Return to registration</a></body></html>");
+                + "<a href=\"/index.html\">Return to registration</a></main></body></html>");
         } else {
             ctx.json(Map.of("error", error));
         }
