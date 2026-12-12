@@ -7,9 +7,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Orders - OrderMart</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<main>
+<main class="panel">
     <h1>Orders</h1>
     <a href="/account">Back to account</a>
     <form action="/orders" method="POST">
@@ -18,7 +19,7 @@
     @if(orders.isEmpty())
         <p>You have no orders yet.</p>
     @else
-        <table>
+        <div class="table-wrapper"><table>
             <thead><tr><th>Order</th><th>Date</th><th>Total</th></tr></thead>
             <tbody>
             @for(Order order : orders)
@@ -29,7 +30,7 @@
                 </tr>
             @endfor
             </tbody>
-        </table>
+        </table></div>
     @endif
 </main>
 </body>

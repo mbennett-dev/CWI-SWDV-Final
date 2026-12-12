@@ -9,16 +9,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Order ${order.getUserOrderNumber()} - OrderMart</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<main>
+<main class="panel">
     <h1>Order ${order.getUserOrderNumber()}</h1>
     <a href="/orders">Back to orders</a>
     <p>Total: ${order.getTotalAmount().toPlainString()}</p>
     @if(items.isEmpty())
         <p>This order has no items.</p>
     @else
-        <table>
+        <div class="table-wrapper"><table>
             <thead><tr><th>Item</th><th>Description</th><th>Price</th><th>Quantity</th><th>Total</th><th>Action</th></tr></thead>
             <tbody>
             @for(OrderItem item : items)
@@ -36,10 +37,10 @@
                 </tr>
             @endfor
             </tbody>
-        </table>
+        </table></div>
     @endif
     <h2>Add item</h2>
-    <form action="/orders/${order.getOrderId()}/items" method="POST">
+    <form class="login-form" action="/orders/${order.getOrderId()}/items" method="POST">
         <label for="itemName">Item name</label>
         <input id="itemName" name="itemName" maxlength="255" required>
         <label for="itemDescription">Description</label>

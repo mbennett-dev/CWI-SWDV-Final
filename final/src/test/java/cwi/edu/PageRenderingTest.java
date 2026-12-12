@@ -39,6 +39,7 @@ class PageRenderingTest {
                     HttpResponse.BodyHandlers.ofString());
                 assertEquals(200, response.statusCode());
                 assertTrue(response.body().contains(page[1]));
+                assertTrue(response.body().contains("href=\"/styles.css\""));
                 if (page[0].endsWith(".html")) {
                     try (var resource = getClass().getResourceAsStream("/public" + page[0])) {
                         assertEquals(new String(resource.readAllBytes(), StandardCharsets.UTF_8), response.body());
@@ -61,6 +62,11 @@ class PageRenderingTest {
                 }
                 assertTrue(response.headers().firstValue("content-type").orElseThrow().contains("text/html"));
             }
+            HttpResponse<String> css = client.send(
+                HttpRequest.newBuilder(URI.create(origin + "/styles.css")).GET().build(),
+                HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, css.statusCode());
+            assertTrue(css.headers().firstValue("content-type").orElseThrow().contains("text/css"));
         });
     }
 
@@ -82,10 +88,15 @@ class PageRenderingTest {
                     .POST(HttpRequest.BodyPublishers.ofString("username=alice&password=secret")).build(),
                 HttpResponse.BodyHandlers.ofString());
             assertEquals(302, login.statusCode());
+            HttpResponse<String> account = client.send(
+                HttpRequest.newBuilder(URI.create(origin + "/account")).GET().build(),
+                HttpResponse.BodyHandlers.ofString());
+            assertTrue(account.body().contains("href=\"/styles.css\""));
             HttpResponse<String> orders = client.send(
                 HttpRequest.newBuilder(URI.create(origin + "/orders")).GET().build(),
                 HttpResponse.BodyHandlers.ofString());
             assertEquals(200, orders.statusCode());
+            assertTrue(orders.body().contains("href=\"/styles.css\""));
             assertTrue(orders.body().contains("You have no orders yet."));
             assertTrue(orders.body().contains("<a href=\"/account\">Back to account</a>"));
         });

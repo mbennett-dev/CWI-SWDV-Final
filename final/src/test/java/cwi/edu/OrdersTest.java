@@ -74,6 +74,7 @@ class OrdersTest {
             assertEquals(new BigDecimal("24.68"), store.getOrder(id, 42).getTotalAmount());
             HttpResponse<String> detail = send(client, origin, "GET", path, "");
             assertEquals(200, detail.statusCode());
+            assertTrue(detail.body().contains("href=\"/styles.css\""));
             assertTrue(detail.body().contains("&lt;script&gt;"));
             assertFalse(detail.body().contains("<script>"));
             assertTrue(detail.body().contains("action=\"/orders/items/" + first.getOrderItemId() + "/delete\""));
